@@ -63,10 +63,10 @@ class A:
         self.zbuf[t % (T0 + 1)] = self.z
         return r
 
-    def train(self):
+    def train(self, sigma=0.0, K=0.0):
         P = np.eye(N) / ALPHA_RLS
         for t in range(int(T_TRAIN_MS / DT)):
-            r = self.step(t)
+            r = self.step(t, sigma=sigma, K=K)
             if t % RLS_EVERY == 0:
                 f = np.sin(2 * np.pi * F0 * t * DT / 1000.0)
                 Pr = P @ r
